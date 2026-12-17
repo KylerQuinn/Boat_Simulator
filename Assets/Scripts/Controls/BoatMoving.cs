@@ -51,21 +51,6 @@ public class BoatMoving : MonoBehaviour
 
         leftBladeZeroLastPosition = leftBladeZero.transform.position;
         rightBladeZeroLastPosition = rightBladeZero.transform.position;
-
-        // Bug fix
-        StartCoroutine(FixPosition());
-    }
-
-    // Bug fix, TODO: find another way to fix bug
-    IEnumerator FixPosition()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(5f);
-
-            // Prevent trembling
-            transform.position = new Vector3(transform.position.x, boatMinY, transform.position.z);
-        }
     }
 
     private void FixedUpdate()
